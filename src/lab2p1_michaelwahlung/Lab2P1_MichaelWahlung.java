@@ -37,27 +37,57 @@ public class Lab2P1_MichaelWahlung {
                     System.out.println("AGREGAR");
                     char resp = 's';
                     while (resp == 's' || resp == 'S') {
+                        String textoFinal = "";
                         System.out.println("Ingrese el nombre del producto: ");
                         String nombre = sc.nextLine();
-                        inventario.add(nombre);
-                        System.out.println("Ingrese la categoria de el producto: ");
-                        String cant = sc.nextLine();
-                        inventario.add(cant);
+                        textoFinal += nombre+", ";
+                        System.out.println("Ingrese la categoria de el producto (software,intrumento,accesorio): ");
+                        String cat = sc.nextLine();
+                        textoFinal += cat+", ";
+                        while (!cat.equalsIgnoreCase("accesorio") || !cat.equalsIgnoreCase("software") || !cat.equalsIgnoreCase("instrumento")) {
+                            System.out.println("Ingrese una categoria valida(software, accesorio, instrumento): ");
+                            System.out.println("Ingrese la categoria de el producto: ");
+                            cat = sc.nextLine();
+                        }//while validacion
                         System.out.println("Ingrese el precio del producto: ");
-                        String precio = sc.nextLine();
-                        inventario.add(precio);
+                        int precio = sc.nextInt();
+                        textoFinal+=precio+", ";
+                        while (precio < 0 ) {
+                            System.out.println("Ingrese una categoria valida(software, accesorio, instrumento): ");
+                            System.out.println("Ingrese la categoria de el producto: ");
+                            cat = sc.nextLine();
+                        }//while validacion
                         System.out.println("Ingrese cuantos de estos productos hay en stock: ");
                         String stock = sc.nextLine();
-                        inventario.add(stock);
+                        textoFinal+=stock+"\n";
+                        inventario.add(textoFinal);
                         System.out.println("Desea seguir ordenando?(s/n): ");
                         resp = sc.next().charAt(0);
                     }//while
                     break;
                 case 2:
+                    System.out.println("MOSTRAR CATALOGO");
+                    for (int i = 0; i < inventario.size(); i++) {
+                        System.out.println(inventario.get(i));
+                    }
                     break;
                 case 3:
+                    System.out.println("BUSCAR");
+                    boolean siono=false;
+                    System.out.println("Ingrese el nombre de producto a buscar: ");
+                    String nombreBuscar=sc.nextLine();
+                    for (int i = 0; i < inventario.size(); i++) {
+                        if (inventario.get(i).contains(nombreBuscar)) {
+                            System.out.println(inventario.get(i));
+                            siono=true;
+                        }//if
+                    }//for
+                    if (!siono) {
+                        System.out.println("No se encontro el producto");
+                    }
                     break;
                 case 4:
+                    
                     break;
                 case 5:
                     break;
@@ -70,6 +100,7 @@ public class Lab2P1_MichaelWahlung {
             }//switch
         }//while
     }
+
 
 ///main
     
