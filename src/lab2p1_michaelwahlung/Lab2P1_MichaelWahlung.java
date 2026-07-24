@@ -35,67 +35,27 @@ public class Lab2P1_MichaelWahlung {
             switch (opcionmenu) {
                 case 1:
                     System.out.println("AGREGAR");
-                    char resp = 's';
-                    while (resp == 's' || resp == 'S') {
-                        String textoFinal = "";
-                        sc.nextLine();
-                        System.out.println("Ingrese el nombre del producto: ");
-                        String nombre = sc.nextLine();
-                        textoFinal += nombre+", ";
-                        System.out.println("Ingrese la categoria de el producto (software,intrumento,accesorio): ");
-                        String cat = sc.nextLine();
-                        textoFinal += cat+", ";
-                        while (!cat.equalsIgnoreCase("accesorio") && !cat.equalsIgnoreCase("software") && !cat.equalsIgnoreCase("instrumento")) {
-                            System.out.println("Ingrese una categoria valida(software, accesorio, instrumento): ");
-                            System.out.println("Ingrese la categoria de el producto: ");
-                            cat = sc.nextLine();
-                        }//while validacion
-                        System.out.println("Ingrese el precio del producto: ");
-                        int precio = sc.nextInt();
-                        textoFinal+=precio+", ";
-                        while (precio < 0 ) {
-                            System.out.println("Ingrese una categoria valida(software, accesorio, instrumento): ");
-                            System.out.println("Ingrese la categoria de el producto: ");
-                            cat = sc.nextLine();
-                        }//while validacion
-                        sc.nextLine();
-                        System.out.println("Ingrese cuantos de estos productos hay en stock: ");
-                        String stock = sc.nextLine();
-                        textoFinal+=stock+"\n";
-                        inventario.add(textoFinal);
-                        System.out.println("Desea seguir ordenando?(s/n): ");
-                        resp = sc.next().charAt(0);
-                    }//while
+                    agregar(inventario);
                     break;
                 case 2:
                     System.out.println("MOSTRAR CATALOGO");
-                    for (int i = 0; i < inventario.size(); i++) {
-                        System.out.println(inventario.get(i));
-                    }
+                    mostrar(inventario);
                     break;
                 case 3:
                     System.out.println("BUSCAR");
-                    boolean siono=false;
-                    sc.nextLine();
-                    System.out.println("Ingrese el nombre de producto a buscar: ");
-                    String nombreBuscar=sc.nextLine();
-                    for (int i = 0; i < inventario.size(); i++) {
-                        if (inventario.get(i).contains(nombreBuscar)) {
-                            System.out.println(inventario.get(i));
-                            siono=true;
-                        }//if
-                    }//for
-                    if (!siono) {
-                        System.out.println("No se encontro el producto");
-                    }//if validacion
+                    buscar(inventario);
                     break;
                 case 4:
                     System.out.println("ACTUALIZAR");
-                    
+                    actualizar(inventario);
                     break;
                 case 5:
+                    System.out.println("ELIMINAR");
+                    eliminar(inventario);
                     break;
                 case 6:
+                    System.out.println("REPORTE GENERAL");
+                    reporte(inventario);
                     break;
                 case 7:
                     break;
@@ -105,7 +65,133 @@ public class Lab2P1_MichaelWahlung {
         }//while
     }
 
+    ///main
+    public static void reporte(ArrayList<String> inventario) {
 
-///main
-    
+    }//reporte
+
+    public static void agregar(ArrayList<String> inventario) {
+        char resp = 's';
+        while (resp == 's' || resp == 'S') {
+            String textoFinal = "";
+            sc.nextLine();
+            System.out.println("Ingrese el nombre del producto: ");
+            String nombre = sc.nextLine();
+            textoFinal += nombre + ", ";
+            System.out.println("Ingrese la categoria de el producto (software,intrumento,accesorio): ");
+            String cat = sc.nextLine();
+            textoFinal += cat + ", ";
+            while (!cat.equalsIgnoreCase("accesorio") && !cat.equalsIgnoreCase("software") && !cat.equalsIgnoreCase("instrumento")) {
+                System.out.println("Ingrese una categoria valida(software, accesorio, instrumento): ");
+                System.out.println("Ingrese la categoria de el producto: ");
+                cat = sc.nextLine();
+            }//while validacion
+            System.out.println("Ingrese el precio del producto: ");
+            int precio = sc.nextInt();
+            textoFinal += precio + ", ";
+            while (precio < 0) {
+                System.out.println("Ingrese una categoria valida: ");
+                System.out.println("Ingrese precio de el producto: ");
+                precio = sc.nextInt();
+            }//while validacion
+            sc.nextLine();
+            System.out.println("Ingrese cuantos de estos productos hay en stock: ");
+            int stock = sc.nextInt();
+            textoFinal += stock + "\n";
+            while (stock < 0) {
+                System.out.println("Ingrese una categoria valida: ");
+                System.out.println("Ingrese el stock de el producto: ");
+                stock = sc.nextInt();
+            }
+            inventario.add(textoFinal);
+            System.out.println("Desea seguir ordenando?(s/n): ");
+            resp = sc.next().charAt(0);
+        }//while
+    }//agregar
+
+    public static void mostrar(ArrayList<String> inventario) {
+        for (int i = 0; i < inventario.size(); i++) {
+            System.out.println(inventario.get(i));
+        }
+    }//mostrar
+
+    public static void buscar(ArrayList<String> inventario) {
+        boolean siono = false;
+        sc.nextLine();
+        System.out.println("Ingrese el nombre de producto a buscar: ");
+        String nombreBuscar = sc.nextLine();
+        for (int i = 0; i < inventario.size(); i++) {
+            if (inventario.get(i).contains(nombreBuscar)) {
+                System.out.println(inventario.get(i));
+                siono = true;
+            }//if
+        }//for
+        if (!siono) {
+            System.out.println("No se encontro el producto");
+        }//if validacion
+    }//buscar
+
+    public static void actualizar(ArrayList<String> inventario) {
+        boolean siono = false;
+        sc.nextLine();
+        System.out.println("Ingrese el nombre de producto a buscar: ");
+        String nombreBuscar = sc.nextLine();
+        for (int i = 0; i < inventario.size(); i++) {
+            if (inventario.get(i).contains(nombreBuscar)) {
+                inventario.remove(i);
+                String textoFinal = "";
+                sc.nextLine();
+                System.out.println("Ingrese el nombre del producto: ");
+                String nombre = sc.nextLine();
+                textoFinal += nombre + ", ";
+                System.out.println("Ingrese la categoria de el producto (software,intrumento,accesorio): ");
+                String cat = sc.nextLine();
+                textoFinal += cat + ", ";
+                while (!cat.equalsIgnoreCase("accesorio") && !cat.equalsIgnoreCase("software") && !cat.equalsIgnoreCase("instrumento")) {
+                    System.out.println("Ingrese una categoria valida(software, accesorio, instrumento): ");
+                    System.out.println("Ingrese la categoria de el producto: ");
+                    cat = sc.nextLine();
+                }//while validacion
+                System.out.println("Ingrese el precio del producto: ");
+                int precio = sc.nextInt();
+                textoFinal += precio + ", ";
+                while (precio < 0) {
+                    System.out.println("Ingrese una categoria valida: ");
+                    System.out.println("Ingrese el precio de el producto: ");
+                    cat = sc.nextLine();
+                }//while validacion
+                sc.nextLine();
+                System.out.println("Ingrese cuantos de estos productos hay en stock: ");
+                int stock = sc.nextInt();
+                while (stock < 0) {
+                    System.out.println("Ingrese una categoria valida: ");
+                    System.out.println("Ingrese el stock de el producto: ");
+                    cat = sc.nextLine();
+                    textoFinal += stock + "\n";
+                    inventario.add(i, textoFinal);
+                    siono = true;
+                }//if
+            }//for
+            if (!siono) {
+                System.out.println("No se encontro el producto");
+            }//if validacion
+        }//for
+    }//actualizar
+
+    public static void eliminar(ArrayList<String> inventario) {
+        boolean siono = false;
+        sc.nextLine();
+        System.out.println("Ingrese el nombre de producto a buscar: ");
+        String nombreBuscar = sc.nextLine();
+        for (int i = 0; i < inventario.size(); i++) {
+            if (inventario.get(i).contains(nombreBuscar)) {
+                inventario.remove(i);
+                siono = true;
+            }//if
+        }//for
+        if (!siono) {
+            System.out.println("No se encontro el producto");
+        }//if validacion
+    }//eliminar
+
 }//public class
