@@ -78,6 +78,10 @@ public class Lab2P1_MichaelWahlung {
         int promI = 0;
         int promA = 0;
         int promS = 0;
+        int menor=99999;
+        int mayor=0;
+        String nomMenor="";
+        String nomMayor="";
         for (int i = 0; i < inventario.size(); i++) {
             arreglo = inventario.get(i).split(",");
             acum += Integer.parseInt(arreglo[2]) * Integer.parseInt(arreglo[3]);
@@ -90,15 +94,26 @@ public class Lab2P1_MichaelWahlung {
             } else if (inventario.get(i).contains("accesorios")) {
                 acumAccesorio += Integer.parseInt(arreglo[2]);
                 accesorios += 1;
+            }//else if
+            if (Integer.parseInt(arreglo[2])>mayor) {
+                mayor=Integer.parseInt(arreglo[2]);
+                nomMayor=arreglo[0];
+            }else if (Integer.parseInt(arreglo[2])<menor) {
+                menor=Integer.parseInt(arreglo[2]);
+                nomMenor=arreglo[0];
+                
             }
         }//for
         promI = acumInstrumentos / instrumentos;
         promA = acumAccesorio / accesorios;
         promS = acumSoftware / software;
-        System.out.println("El valor total de inventario es de: "+acum);
-            System.out.println("El precio promedio de los instrumentos es de: "+promI);
-            System.out.println("El precio promedio de los accesorios es de: "+promA);
-            System.out.println("");
+        System.out.println("El valor total de inventario es de: " + acum);
+            System.out.println("El producto mas caro del inventario es"+nomMayor+" con el precio de "+mayor);
+            System.out.println("El producto mas barato del inventario es"+nomMenor+" con el precio de "+menor);
+        System.out.println("Hay " + instrumentos + " y el precio promedio es de: " + promI);
+        System.out.println("Hay " + accesorios + " y el precio promedio es de: " + promA);
+        System.out.println("Hay " + software + " y el precio promedio es de: " + promS);
+
     }//reporte
 
     public static void agregar(ArrayList<String> inventario) {
