@@ -67,7 +67,38 @@ public class Lab2P1_MichaelWahlung {
 
     ///main
     public static void reporte(ArrayList<String> inventario) {
-
+        String[] arreglo = new String[4];
+        int acum = 0;
+        int accesorios = 0;
+        int acumAccesorio = 0;
+        int software = 0;
+        int acumSoftware = 0;
+        int instrumentos = 0;
+        int acumInstrumentos = 0;
+        int promI = 0;
+        int promA = 0;
+        int promS = 0;
+        for (int i = 0; i < inventario.size(); i++) {
+            arreglo = inventario.get(i).split(",");
+            acum += Integer.parseInt(arreglo[2]) * Integer.parseInt(arreglo[3]);
+            if (inventario.get(i).contains("accesorio")) {
+                acumAccesorio += Integer.parseInt(arreglo[2]);
+                accesorios += 1;
+            } else if (inventario.get(i).contains("instrumento")) {
+                acumInstrumentos += Integer.parseInt(arreglo[2]);
+                instrumentos += 1;
+            } else if (inventario.get(i).contains("accesorios")) {
+                acumAccesorio += Integer.parseInt(arreglo[2]);
+                accesorios += 1;
+            }
+        }//for
+        promI = acumInstrumentos / instrumentos;
+        promA = acumAccesorio / accesorios;
+        promS = acumSoftware / software;
+        System.out.println("El valor total de inventario es de: "+acum);
+            System.out.println("El precio promedio de los instrumentos es de: "+promI);
+            System.out.println("El precio promedio de los accesorios es de: "+promA);
+            System.out.println("");
     }//reporte
 
     public static void agregar(ArrayList<String> inventario) {
