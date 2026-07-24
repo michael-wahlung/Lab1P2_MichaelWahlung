@@ -38,13 +38,14 @@ public class Lab2P1_MichaelWahlung {
                     char resp = 's';
                     while (resp == 's' || resp == 'S') {
                         String textoFinal = "";
+                        sc.nextLine();
                         System.out.println("Ingrese el nombre del producto: ");
                         String nombre = sc.nextLine();
                         textoFinal += nombre+", ";
                         System.out.println("Ingrese la categoria de el producto (software,intrumento,accesorio): ");
                         String cat = sc.nextLine();
                         textoFinal += cat+", ";
-                        while (!cat.equalsIgnoreCase("accesorio") || !cat.equalsIgnoreCase("software") || !cat.equalsIgnoreCase("instrumento")) {
+                        while (!cat.equalsIgnoreCase("accesorio") && !cat.equalsIgnoreCase("software") && !cat.equalsIgnoreCase("instrumento")) {
                             System.out.println("Ingrese una categoria valida(software, accesorio, instrumento): ");
                             System.out.println("Ingrese la categoria de el producto: ");
                             cat = sc.nextLine();
@@ -57,6 +58,7 @@ public class Lab2P1_MichaelWahlung {
                             System.out.println("Ingrese la categoria de el producto: ");
                             cat = sc.nextLine();
                         }//while validacion
+                        sc.nextLine();
                         System.out.println("Ingrese cuantos de estos productos hay en stock: ");
                         String stock = sc.nextLine();
                         textoFinal+=stock+"\n";
@@ -74,6 +76,7 @@ public class Lab2P1_MichaelWahlung {
                 case 3:
                     System.out.println("BUSCAR");
                     boolean siono=false;
+                    sc.nextLine();
                     System.out.println("Ingrese el nombre de producto a buscar: ");
                     String nombreBuscar=sc.nextLine();
                     for (int i = 0; i < inventario.size(); i++) {
@@ -84,9 +87,10 @@ public class Lab2P1_MichaelWahlung {
                     }//for
                     if (!siono) {
                         System.out.println("No se encontro el producto");
-                    }
+                    }//if validacion
                     break;
                 case 4:
+                    System.out.println("ACTUALIZAR");
                     
                     break;
                 case 5:
